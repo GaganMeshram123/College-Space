@@ -1,11 +1,9 @@
-
-import { Navigate, Route, Routes } from "react-router-dom";
+import { useLayoutEffect } from "react";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 
 import Layout from "./components/Layout";
 
 import Landing from "./pages/Landing";
-import About from "./pages/About";
-import HowItWorks from "./pages/HowItWorks";
 
 import Dashboard from "./pages/Dashboard";
 import Explore from "./pages/Explore";
@@ -31,40 +29,51 @@ function Protected({ children }) {
   return user ? children : <Navigate to="/login" replace />;
 }
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useLayoutEffect(() => {
+    if (!window.location.hash) window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+}
+
 function App() {
   return (
-    <Routes>
+    <>
+      <ScrollToTop />
+      <Routes>
 
-      {/* Public Pages */}
-      <Route path="/" element={<Landing />} />
-      <Route path="/about" element={<About />} />
-      <Route path="/how-it-works" element={<HowItWorks />} />
+        {/* Public Pages */}
+        <Route path="/" element={<Landing />} />
 
-      {/* Authentication */}
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
+        {/* Authentication */}
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
 
-      {/* Protected Pages */}
-      <Route
-        element={
-          <Protected>
-            <Layout />
-          </Protected>
-        }
-      >
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/explore" element={<Explore />} />
-        <Route path="/upload" element={<Upload />} />
-        <Route path="/bookmarks" element={<Bookmarks />} />
-        <Route path="/my-uploads" element={<MyUploads />} />
-        <Route path="/profile" element={<Profile />} />
-        <Route path="/settings" element={<Settings />} />
-      </Route>
+        {/* Protected Pages */}
+        <Route
+          element={
+            <Protected>
+              <Layout />
+            </Protected>
+          }
+        >
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/explore" element={<Explore />} />
+          <Route path="/upload" element={<Upload />} />
+          <Route path="/bookmarks" element={<Bookmarks />} />
+          <Route path="/my-uploads" element={<MyUploads />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/settings" element={<Settings />} />
+        </Route>
 
-      {/* Invalid Routes */}
-      <Route path="*" element={<Navigate to="/" replace />} />
+        {/* Invalid Routes */}
+        <Route path="*" element={<Navigate to="/" replace />} />
 
-    </Routes>
+      </Routes>
+    </>
   );
 }
 

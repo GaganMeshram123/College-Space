@@ -71,20 +71,30 @@ const steps = [
   {
     number: "01",
     icon: Search,
-    title: "Explore resources",
-    description: "Discover notes, assignments, practical files and previous year papers.",
+    title: "Explore study resources",
+    description:
+      "Browse academic resources by semester, subject and category. Find lecture notes, assignments, practical files and previous year question papers.",
   },
   {
     number: "02",
     icon: Download,
-    title: "Access what you need",
-    description: "Find relevant study material for your semester and subject.",
+    title: "Access and download",
+    description:
+      "Find the material you need, preview available resources and download files to study at your own pace.",
   },
   {
     number: "03",
     icon: UploadCloud,
-    title: "Share with others",
-    description: "Upload your own resources and help fellow students.",
+    title: "Upload your resources",
+    description:
+      "Share your notes, assignments and useful study material with other students through a simple upload process.",
+  },
+  {
+    number: "04",
+    icon: Bookmark,
+    title: "Save your favourites",
+    description:
+      "Bookmark useful resources so you can quickly find and access them whenever you need.",
   },
 ];
 
@@ -98,7 +108,7 @@ function Landing() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-800">
+    <div id="top" className="min-h-screen bg-[#F8FAFC] text-slate-800">
 
       {/* NAVBAR */}
       <nav className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
@@ -120,12 +130,12 @@ function Landing() {
             <a href="#features" className="transition hover:text-indigo-600">
               Features
             </a>
-            <Link to="/about" className="transition hover:text-indigo-600">
+            <a href="#about" className="transition hover:text-indigo-600">
               About
-            </Link>
-            <Link to="/how-it-works" className="transition hover:text-indigo-600">
+            </a>
+            <a href="#how-it-works" className="transition hover:text-indigo-600">
               How it works
-            </Link>
+            </a>
           </div>
 
           <div className="hidden items-center gap-3 md:flex">
@@ -157,8 +167,8 @@ function Landing() {
             <div className="flex flex-col gap-4 text-sm font-medium">
               <a href="#subjects" onClick={() => setMenuOpen(false)}>Explore</a>
               <a href="#features" onClick={() => setMenuOpen(false)}>Features</a>
-              <Link to="/about" onClick={() => setMenuOpen(false)}>About</Link>
-              <Link to="/how-it-works" onClick={() => setMenuOpen(false)}>How it works</Link>
+              <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
+              <a href="#how-it-works" onClick={() => setMenuOpen(false)}>How it works</a>
               <Link to="/login" onClick={() => setMenuOpen(false)}>Log in</Link>
               <Link
                 to="/register"
@@ -236,12 +246,12 @@ function Landing() {
               >
                 Start Exploring <ArrowRight size={17} />
               </Link>
-              <Link
-                to="/how-it-works"
+              <a
+                href="#how-it-works"
                 className="rounded-lg border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
               >
                 How It Works
-              </Link>
+              </a>
             </div>
           </div>
 
@@ -365,7 +375,7 @@ function Landing() {
       </section>
 
       {/* HOW IT WORKS */}
-      <section className="px-5 py-20">
+      <section id="how-it-works" className="scroll-mt-24 px-5 py-20">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto mb-14 max-w-2xl text-center">
             <p className="text-sm font-semibold uppercase tracking-wider text-indigo-600">
@@ -375,11 +385,11 @@ function Landing() {
               How CollegeSpace works
             </h2>
             <p className="mt-4 leading-7 text-slate-500">
-              Everything you need to access and share study resources in three simple steps.
+              Everything you need to access and share study resources in four simple steps.
             </p>
           </div>
 
-          <div className="grid gap-10 md:grid-cols-3">
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step) => {
               const Icon = step.icon;
               return (
@@ -438,6 +448,43 @@ function Landing() {
         </div>
       </section>
 
+      {/* ABOUT */}
+      <section id="about" className="scroll-mt-24 border-y border-slate-100 bg-white px-5 py-20">
+        <div className="mx-auto max-w-4xl rounded-3xl border border-slate-200 bg-white p-8 shadow-sm sm:p-12">
+          <p className="text-sm font-semibold uppercase tracking-wider text-indigo-600">
+            About us
+          </p>
+          <h2 className="mt-3 text-4xl font-bold tracking-tight text-slate-900">
+            Learning is better when knowledge is shared
+          </h2>
+          <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-600">
+            CollegeSpace helps students discover, organize and share academic resources
+            in one accessible place.
+          </p>
+
+          <div className="mt-10 grid gap-5 sm:grid-cols-3">
+            {[
+              { icon: BookOpen, title: "Organized", text: "Resources grouped by subject and category." },
+              { icon: Users, title: "Community-led", text: "Students help each other succeed." },
+              { icon: ShieldCheck, title: "Student-focused", text: "Simple, useful and easy to navigate." },
+            ].map(({ icon: Icon, title, text }) => (
+              <div key={title} className="rounded-2xl border border-slate-200 p-5">
+                <Icon className="text-indigo-600" size={22} />
+                <h3 className="mt-4 font-semibold text-slate-900">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-500">{text}</p>
+              </div>
+            ))}
+          </div>
+
+          <a
+            href="#top"
+            className="mt-10 inline-flex rounded-lg bg-indigo-600 px-6 py-3 text-sm font-semibold text-white hover:bg-indigo-700"
+          >
+            Back to CollegeSpace
+          </a>
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="px-5 py-20">
         <div className="mx-auto max-w-7xl overflow-hidden rounded-3xl bg-indigo-600 px-6 py-14 text-center sm:px-12 sm:py-16">
@@ -481,14 +528,14 @@ function Landing() {
               <div className="flex flex-col gap-3 text-sm text-slate-500">
                 <a href="#subjects" className="hover:text-indigo-600">Explore</a>
                 <a href="#features" className="hover:text-indigo-600">Features</a>
-                <Link to="/how-it-works" className="hover:text-indigo-600">How it works</Link>
+                <a href="#how-it-works" className="hover:text-indigo-600">How it works</a>
               </div>
             </div>
 
             <div>
               <h4 className="mb-4 text-sm font-semibold text-slate-900">Company</h4>
               <div className="flex flex-col gap-3 text-sm text-slate-500">
-                <Link to="/about" className="hover:text-indigo-600">About us</Link>
+                <a href="#about" className="hover:text-indigo-600">About us</a>
                 <Link to="/login" className="hover:text-indigo-600">Log in</Link>
                 <Link to="/register" className="hover:text-indigo-600">Sign up</Link>
               </div>
