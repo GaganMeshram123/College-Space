@@ -25,15 +25,16 @@ function ChatbotWidget() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
 
-const [messages, setMessages] = useState([
-      {
+  const [messages, setMessages] = useState([
+    {
       role: "assistant",
       content:
-        "Hey there! 👋 Welcome to CollegeSpace. I'm your AI assistant. I can help you explore the platform, understand its features and find study materials. What would you like to know?",
+        "Hey there! 👋 Welcome to CollegeSpace. I'm your AI assistant. I can help you explore the platform and find study materials.",
+      resources: [],
     },
   ]);
 
-const messagesEndRef = useRef(null);
+  const messagesEndRef = useRef(null);
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({
       behavior: "smooth",
@@ -77,6 +78,7 @@ const messagesEndRef = useRef(null);
         {
           role: "assistant",
           content: data.reply,
+          resources: data.resources || [],
         },
       ]);
     } catch (error) {
@@ -169,18 +171,16 @@ const messagesEndRef = useRef(null);
             {messages.map((message, index) => (
               <div
                 key={index}
-                className={`flex ${
-                  message.role === "user"
+                className={`flex ${message.role === "user"
                     ? "justify-end"
                     : "justify-start"
-                }`}
+                  }`}
               >
                 <div
-                  className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-3 text-sm leading-6 ${
-                    message.role === "user"
+                  className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-3 text-sm leading-6 ${message.role === "user"
                       ? "rounded-br-sm bg-indigo-600 text-white"
                       : "rounded-bl-sm border border-slate-200 bg-white text-slate-700 shadow-sm"
-                  }`}
+                    }`}
                 >
                   {message.role === "assistant" && (
                     <div className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-indigo-600">
@@ -190,6 +190,51 @@ const messagesEndRef = useRef(null);
                   )}
 
                   {message.content}
+
+                  {/* Display MongoDB resources */}
+                  {message.resources?.length > 0 && (
+                    <div className="mt-4 space-y-3">
+                      {message.resources.map((resource) => (
+                        <div
+                          key={resource._id}
+                          className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm"
+                        >
+                          <div className="flex items-start gap-3">
+
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
+                              📄
+                            </div>
+
+                            <div className="min-w-0 flex-1">
+                              <h4 className="text-sm font-semibold text-slate-800">
+                                {resource.title}
+                              </h4>
+
+                              <p className="mt-1 text-xs text-slate-500">
+                                {resource.subject} · Semester {resource.semester}
+                              </p>
+
+                              <p className="mt-1 text-xs text-slate-500">
+                                {resource.category} · {resource.fileName}
+                              </p>
+                            </div>
+                          </div>
+
+                          <div className="mt-3 flex gap-2">
+                            <a
+                              href={`${API_URL}${resource.fileUrl}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-indigo-600 px-3 py-2 text-xs font-medium text-white transition hover:bg-indigo-700"
+                            >
+                              View / Download ↗
+                            </a>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
                 </div>
               </div>
             ))}
