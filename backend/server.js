@@ -7,12 +7,13 @@ const morgan = require("morgan");
 const path = require("path");
 const dns = require("dns");
 
+dotenv.config();
+
 const authRoutes = require("./routes/authRoutes");
 const resourceRoutes = require("./routes/resourceRoutes");
 const bookmarkRoutes = require("./routes/bookmarkRoutes");
-
-dotenv.config();
-
+const chatRoutes = require("./routes/chatRoutes");
+ 
 dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 const app = express();
@@ -40,6 +41,7 @@ app.get("/api/health", (req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/resources", resourceRoutes);
 app.use("/api/bookmarks", bookmarkRoutes);
+app.use("/api/chat", chatRoutes);
 
 // 404 handler
 app.use((req, res) => {

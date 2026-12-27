@@ -18,6 +18,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { useState } from "react";
+import ChatbotWidget from "../components/chatbot/ChatbotWidget";
 
 const subjects = [
   { name: "Computer Engineering", code: "CO", icon: "💻", resources: "Notes, PYQs & Practicals" },
@@ -547,6 +548,8 @@ function Landing() {
           © {new Date().getFullYear()} CollegeSpace. Built for students, by students.
         </div>
       </footer>
+      {/* CollegeSpace AI Assistant */}
+      <ChatbotWidget />
 
     </div>
   );
