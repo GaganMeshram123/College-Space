@@ -279,5 +279,13 @@ B.Tech Computer Engineering
 
  
 ---
+<img width="1902" height="902" alt="image" src="https://github.com/user-attachments/assets/4f74a6b2-7864-426a-897f-ee4657eb609f" />
+<img width="1897" height="905" alt="image" src="https://github.com/user-attachments/assets/fc8e901c-8831-4e01-a36f-2f813bbd39c8" />
+<img width="1917" height="911" alt="image" src="https://github.com/user-attachments/assets/39d91b72-2b19-43c8-a3da-1b85b4c8b279" />
+<img width="1896" height="907" alt="image" src="https://github.com/user-attachments/assets/5a611acf-b738-41b2-9270-51bf0d32b81c" />
+<img width="1887" height="900" alt="image" src="https://github.com/user-attachments/assets/a00d1683-e570-43e8-9f93-86ffb3aace89" />
+<img width="1915" height="905" alt="image" src="https://github.com/user-attachments/assets/de24c0c2-a460-4d57-a015-db1992183216" />
+<img width="1901" height="907" alt="image" src="https://github.com/user-attachments/assets/54f9495c-1682-4f24-9cad-fae9404a6422" />
+
 
 ⭐ If you find CollegeSpace useful, consider giving this repository a star!
