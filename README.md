@@ -75,10 +75,3 @@ Open `http://localhost:5173`.
 4. Explore resources, bookmark, and download them.
 
 The first registered account is a normal student. For now, admin role assignment should be done manually in MongoDB by changing that user's `role` to `admin`.
-
-## Important notes
-- This is a runnable starter, not a production-ready platform.
-- Uploaded files are stored in `backend/uploads`. For deployment, use Cloudinary, S3, or another object-storage provider rather than local disk.
-- Add email verification, password reset, rate limiting, malware scanning, moderation, and stronger logging before public launch.
-- Never commit `.env` files or real secrets.
-- The UI currently uses simple sample activity/stat cards. Resource lists and core actions connect to the API.
