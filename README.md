@@ -1,77 +1,286 @@
-# CollegeSpace — Full-stack starter
+# 🎓 CollegeSpace – Your Complete College Study Platform
 
-A student resource-sharing platform built with React + Vite + Tailwind CSS and Node.js + Express + MongoDB.
+**CollegeSpace** is a full-stack student resource-sharing platform designed to make academic life easier. It provides a centralized place where students can discover, upload, share, and manage study materials such as lecture notes, assignments, practical files, and previous-year question papers.
 
-## Included
-- Responsive dashboard layout with sidebar and light/dark theme
-- Login and registration
-- Resource listing, search, semester/category filters
-- Upload PDF/DOC/DOCX files
-- Resource details and download links
-- My uploads and bookmarks
-- JWT authentication and protected API routes
-- MongoDB/Mongoose models and basic validation
-- Local file storage for development
+The platform also features **CollegeSpace AI**, an AI-powered study assistant integrated with the Google Gemini API to help students explore the platform and find academic resources through conversational interactions.
 
-## Requirements
-- Node.js 20+ (recommended)
-- MongoDB local installation OR a MongoDB Atlas connection string
+---
+
+## 🚀 Features
+
+### 1. Student Authentication
+- User registration and login.
+- Secure password handling.
+- JWT-based authentication.
+- Protected routes and APIs.
+
+### 2. Study Material Management
+- Upload academic resources in PDF, DOC, and DOCX formats.
+- Browse study materials semester-wise.
+- Organize resources by categories.
+- View and download uploaded resources.
+- Search and filter available resources.
+
+### 3. Semester-wise Organization
+- Organized academic resources across all 8 semesters.
+- Category-based resource browsing.
+- Easy access to subject-specific study materials.
+
+### 4. 🔖 Bookmarks
+- Bookmark useful study materials.
+- Save resources for future reference.
+- Access bookmarked materials easily.
+
+### 5. 🤖 CollegeSpace AI – AI Study Assistant
+- Integrated Google Gemini API.
+- Interactive AI-powered chatbot.
+- Helps students understand and explore the CollegeSpace platform.
+- Answers questions about uploading and finding study materials.
+- Provides conversational assistance through a simple chat interface.
+- Suggested questions to help students get started.
+
+### 6. Responsive User Interface
+- Modern and clean interface.
+- Responsive design for different screen sizes.
+- Student-friendly navigation.
+- Landing page with resource search and platform information.
+
+---
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend development |
+| Vite | Frontend build tool |
+| Tailwind CSS | Styling and responsive UI |
+| Node.js | Backend runtime |
+| Express.js | REST API development |
+| MongoDB Atlas | Database |
+| Mongoose | MongoDB object modeling |
+| JWT | Authentication |
+| Multer | File upload handling |
+| Google Gemini API | AI chatbot integration |
+| Git & GitHub | Version control |
+
+---
+
+## 📸 Screenshots
+
+### Landing Page
+The landing page introduces CollegeSpace and provides quick access to academic resources.
+
+### CollegeSpace AI Chatbot
+The integrated AI assistant helps students explore the platform and understand how to use its features.
+
+> Add your actual project screenshots here.
+
+---
+
+## 📂 Project Structure
+
+```text
+CollegeSpace/
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── context/
+│   │   ├── services/
+│   │   ├── hooks/
+│   │   └── App.jsx
+│   ├── .env.example
+│   └── package.json
+│
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── uploads/
+│   ├── .env.example
+│   ├── server.js
+│   └── package.json
+│
+└── README.md
+```
+
+---
+
+## ⚙️ Installation and Setup
+
+Follow these steps to run CollegeSpace locally.
+
+### Prerequisites
+
+Make sure you have installed:
+
+- Node.js 20+
 - npm
+- MongoDB Atlas account or local MongoDB installation
+- Google Gemini API key
 
-## 1. Backend setup
+### 1. Clone the Repository
 
-Open a terminal:
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+
+cd CollegeSpace
+```
+
+### 2. Backend Setup
+
+Navigate to the backend directory:
 
 ```bash
 cd backend
 npm install
 ```
 
-Create `backend/.env` by copying `.env.example`, then set:
+Create a `.env` file inside the backend directory.
 
 ```env
 PORT=5000
-MONGO_URI=mongodb+srv://...
-JWT_SECRET=replace_this_with_a_long_random_secret
+
+MONGO_URI=your_mongodb_connection_string
+
+JWT_SECRET=your_jwt_secret
+
 CLIENT_URL=http://localhost:5173
+
+GEMINI_API_KEY=your_gemini_api_key
 ```
 
-Start backend:
+**Important:** Replace the placeholder values with your actual credentials.
+
+Start the backend server:
 
 ```bash
 npm run dev
 ```
 
-API runs at `http://localhost:5000`.
-Health check: `http://localhost:5000/api/health`
+Backend runs at:
 
-## 2. Frontend setup
+```text
+http://localhost:5000
+```
 
-Open a second terminal:
+Health check:
+
+```text
+http://localhost:5000/api/health
+```
+
+### 3. Frontend Setup
+
+Open another terminal and navigate to the frontend directory:
 
 ```bash
 cd frontend
 npm install
 ```
 
-Create `frontend/.env` from `.env.example`:
+Create a `.env` file inside the frontend directory:
 
 ```env
 VITE_API_URL=http://localhost:5000/api
 ```
 
-Start frontend:
+Start the frontend:
 
 ```bash
 npm run dev
 ```
 
-Open `http://localhost:5173`.
+Frontend runs at:
 
-## 3. First use
-1. Register an account.
-2. Log in.
-3. Upload a study resource.
-4. Explore resources, bookmark, and download them.
+```text
+http://localhost:5173
+```
 
-The first registered account is a normal student. For now, admin role assignment should be done manually in MongoDB by changing that user's `role` to `admin`.
+---
+
+## 🤖 Gemini API Integration
+
+CollegeSpace integrates Google's Gemini API to provide an AI-powered chatbot experience.
+
+The chatbot is designed to help students:
+- Understand how CollegeSpace works.
+- Find and explore academic resources.
+- Learn how to upload study materials.
+- Get assistance navigating the platform.
+
+To enable the chatbot, configure your Gemini API key in the backend environment variables.
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+Get your API key from:
+
+https://aistudio.google.com/apikey
+
+**Security Note:** Never expose your Gemini API key in frontend code or commit your `.env` file to GitHub. Keep API credentials on the backend.
+
+---
+
+## 🔐 Authentication & Security
+
+- JWT-based user authentication.
+- Protected backend API routes.
+- Password hashing.
+- Environment variables for sensitive credentials.
+- Server-side API key management.
+
+---
+
+## 🧑‍💻 First-Time Usage
+
+1. Open the CollegeSpace application.
+2. Register a new student account.
+3. Log in to access the platform.
+4. Explore academic resources.
+5. Upload your study materials.
+6. Bookmark useful resources.
+7. Interact with CollegeSpace AI for assistance.
+
+**Admin Access:** The first registered account is a normal student account. Admin privileges can currently be assigned manually by updating the user's `role` field to `admin` in MongoDB.
+
+---
+
+## 🔮 Future Improvements
+
+- Advanced AI-powered academic recommendations.
+- AI-based summarization of uploaded study materials.
+- Subject-wise discussion forums.
+- Student-to-student collaboration.
+- Improved resource moderation.
+- Advanced search and filtering.
+- User ratings and reviews for study materials.
+
+---
+
+## 🎯 Project Objective
+
+The goal of CollegeSpace is to solve the problem of scattered academic resources by providing students with a centralized platform to share knowledge, access study materials, and collaborate with other students.
+
+By combining resource sharing with AI-powered assistance, CollegeSpace aims to make the learning experience more accessible, organized, and efficient.
+
+---
+
+## 👨‍💻 Author
+
+**Gagan Meshram**
+
+B.Tech Computer Engineering
+
+GitHub: [Your GitHub Profile](YOUR_GITHUB_PROFILE_URL)
+
+LinkedIn: [Your LinkedIn Profile](YOUR_LINKEDIN_PROFILE_URL)
+
+---
+
+⭐ If you find CollegeSpace useful, consider giving this repository a star!
