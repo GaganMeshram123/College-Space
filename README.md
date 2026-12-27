@@ -277,10 +277,7 @@ By combining resource sharing with AI-powered assistance, CollegeSpace aims to m
 
 B.Tech Computer Engineering
 
-GitHub: [Your GitHub Profile](YOUR_GITHUB_PROFILE_URL)
-
-LinkedIn: [Your LinkedIn Profile](YOUR_LINKEDIN_PROFILE_URL)
-
+ 
 ---
 
 ⭐ If you find CollegeSpace useful, consider giving this repository a star!
