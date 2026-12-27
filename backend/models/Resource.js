@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+const mongoose = require("mongoose");
 
 const resourceSchema = new mongoose.Schema({
   title: { type: String, required: true, trim: true, maxlength: 140 },
@@ -15,4 +15,4 @@ const resourceSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 resourceSchema.index({ title: "text", description: "text", subject: "text" });
-export default mongoose.model("Resource", resourceSchema);
+module.exports = mongoose.model("Resource", resourceSchema);

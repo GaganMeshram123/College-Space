@@ -1,9 +1,9 @@
-import { Router } from "express";
-import multer from "multer";
-import path from "path";
-import fs from "fs";
-import { requireAuth } from "../middleware/auth.js";
-import Resource from "../models/Resource.js";
+const { Router } = require("express");
+const multer = require("multer");
+const path = require("path");
+const fs = require("fs");
+const { requireAuth } = require("../middleware/auth.js");
+const Resource = require("../models/Resource.js");
 
 const router = Router();
 const uploadDir = path.resolve("uploads");
@@ -90,4 +90,4 @@ router.post("/:id/download", async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
-export default router;
+module.exports = router;

@@ -1,7 +1,7 @@
-import { Router } from "express";
-import { requireAuth } from "../middleware/auth.js";
-import Bookmark from "../models/Bookmark.js";
-import Resource from "../models/Resource.js";
+const { Router } = require("express");
+const { requireAuth } = require("../middleware/auth.js");
+const Bookmark = require("../models/Bookmark.js");
+const Resource = require("../models/Resource.js");
 
 const router = Router();
 router.use(requireAuth);
@@ -29,4 +29,4 @@ router.delete("/:resourceId", async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
-export default router;
+module.exports = router;
